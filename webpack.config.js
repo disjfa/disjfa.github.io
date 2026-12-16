@@ -1,4 +1,4 @@
-const Encore = require("@symfony/webpack-encore");
+import Encore from "@symfony/webpack-encore";
 
 Encore.setOutputPath("build/")
   .setPublicPath("/build")
@@ -18,4 +18,4 @@ if (Encore.isProduction()) {
   Encore.cleanupOutputBeforeBuild();
 }
 
-module.exports = Encore.getWebpackConfig();
+export default Encore.getWebpackConfig();
