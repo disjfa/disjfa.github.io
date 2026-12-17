@@ -54,6 +54,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("img");
   eleventyConfig.addPassthroughCopy("icon");
   eleventyConfig.addPassthroughCopy("build");
+  eleventyConfig.addPassthroughCopy(".nojekyll");
   eleventyConfig.addLayoutAlias("default", "layouts/default.html");
   eleventyConfig.addLayoutAlias("sidebar", "layouts/sidebar.html");
 

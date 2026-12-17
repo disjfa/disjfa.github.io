@@ -5,10 +5,12 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "encore dev --watch",
-    "prod": "encore production",
-    "11ty-serve": "eleventy --serve --watch",
     "11ty-build": "ELEVENTY_ENV=production eleventy",
+    "11ty-serve": "eleventy --serve --watch",
+    "deploy": "npm-run-all prod 11ty-build gh-pages",
+    "dev": "encore dev --watch",
+    "gh-pages": "gh-pages -d _dist",
+    "prod": "encore production",
     "start": "npm-run-all --parallel dev 11ty-serve"
   },
   "repository": {
@@ -45,6 +47,7 @@
     "workbox-webpack-plugin": "^7.0.0"
   },
   "devDependencies": {
+    "gh-pages": "^6.3.0",
     "sass": "^1.97.3",
     "sass-loader": "^17.1.1"
   }

@@ -13,7 +13,7 @@ tags:
   - css
 ---
 
-Bootstrap 6 is on its way!
+Bootstrap 6 is on its way!!
 
 One thing that caught my attention is the use of CSS variables. They let you customize colors, typography, rounded corners, and more without rebuilding Bootstrap. That got me wondering: **how much can you change with just a few CSS variables?**
 
