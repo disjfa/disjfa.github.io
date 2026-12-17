@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+<meta
+  name="viewport"
+  content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+/>
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  href="/feed.xml"
+/>
+
+<meta property="og:title" content="Let’s webpack… encore!" />
+<meta property="og:description" content="So i build websites and apps regularly, and i use build tools all the time. Once i started using grunt a long time ago i fell in love. But every project you had the hassle of setting up all the tasks you want. And the basics is just building javascript (using babel), uglyfying on production it and do the same on the css side of things. So much work, every time. Now comes webpack encore." />
+<meta property="og:image" content="/img/headers/ezra-jeffrey-77199.jpg" />
+<meta property="og:site_name" content="disjfa.github.io" />
+<meta property="og:type" content="article" />
+
+<title>Let’s webpack… encore! | disjfa.github.io</title>
+<link rel="stylesheet" href="/build/main.css" />
+<script src="/build/runtime.js" defer></script>
+<script src="/build/main.js" defer></script>
+
+<link rel="icon" type="image/x-icon" href="/icon/favicon.ico" />
+<link
+  rel="icon"
+  type="image/png"
+  sizes="16x16"
+  href="/icon/favicon-16x16.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="32x32"
+  href="/icon/favicon-32x32.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="48x48"
+  href="/icon/favicon-48x48.png"
+/>
+<link rel="manifest" href="/icon/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#fff" />
+<meta name="application-name" content="disjfa.nl" />
+<link
+  rel="apple-touch-icon"
+  sizes="57x57"
+  href="/icon/apple-touch-icon-57x57.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="60x60"
+  href="/icon/apple-touch-icon-60x60.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="72x72"
+  href="/icon/apple-touch-icon-72x72.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="76x76"
+  href="/icon/apple-touch-icon-76x76.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="114x114"
+  href="/icon/apple-touch-icon-114x114.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="120x120"
+  href="/icon/apple-touch-icon-120x120.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="144x144"
+  href="/icon/apple-touch-icon-144x144.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="152x152"
+  href="/icon/apple-touch-icon-152x152.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="167x167"
+  href="/icon/apple-touch-icon-167x167.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="180x180"
+  href="/icon/apple-touch-icon-180x180.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="1024x1024"
+  href="/icon/apple-touch-icon-1024x1024.png"
+/>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+/>
+<meta name="apple-mobile-web-app-title" content="disjfa" />
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-640x1136.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-1136x640.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-750x1334.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-1334x750.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1125x2436.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2436x1125.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1170x2532.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2532x1170.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1179x2556.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2556x1179.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-828x1792.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-1792x828.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1242x2688.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2688x1242.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1242x2208.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2208x1242.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1284x2778.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2778x1284.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1290x2796.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2796x1290.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1488x2266.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2266x1488.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1536x2048.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2048x1536.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1620x2160.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2160x1620.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 820px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1640x2160.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 820px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2160x1640.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1668x2388.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2388x1668.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1668x2224.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2224x1668.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-2048x2732.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2732x2048.png"
+/>
+<meta name="msapplication-TileColor" content="#000" />
+<meta name="msapplication-TileImage" content="/icon/mstile-144x144.png" />
+<meta name="msapplication-config" content="/icon/browserconfig.xml" />
+<link rel="yandex-tableau-widget" href="/icon/yandex-browser-manifest.json" />
+
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">disjfa.github.io</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#main-nav"
+      aria-controls="main-nav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item">
+          <a
+            href="/blog/index.html"
+            class="nav-link"
+          >
+            <i class="fa-regular fa-fw fa-newspaper"></i>
+            Blog
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href="/projects/index.html"
+          >
+            <i class="fa fa-fw fa-cubes"></i>
+
+            Projects
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main role="main">
+      
+      <div class="ryoko" style="background-image: url(/img/headers/ezra-jeffrey-77199.jpg)">
+        <div class="ryoko-shade ryoko-body"></div>
+      </div>
+      
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 my-3">
+            <a
+              href="#"
+              class="float-end btn btn-outline-secondary js-share"
+              data-title="Let’s webpack… encore!"
+              data-text="So i build websites and apps regularly, and i use build tools all the time. Once i started using grunt a long time ago i fell in love. But every project you had the hassle of setting up all the tasks you want. And the basics is just building javascript (using babel), uglyfying on production it and do the same on the css side of things. So much work, every time. Now comes webpack encore."
+              data-url="/blog/2017/lets-webpack-encore/"
+              aria-label="Share this page"
+            >
+              <i class="fa fa-share-alt"></i>
+            </a>
+            <h1>Let’s webpack… encore!</h1>
+
+            
+            <p class="text-muted mb-2">
+              <small>30 november 2017</small>
+            </p>
+             
+<div>
+  <a
+    href="/category/medium/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >medium</a
+  >
+  
+  <a
+    href="/category/webpack/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >webpack</a
+  >
+  
+  <a
+    href="/category/css/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >css</a
+  >
+  
+  <a
+    href="/category/javascript/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >javascript</a
+  >
+  </div>
+
+ <p>So i build websites and apps regularly, and i use build tools all the time. Once i started using <a href="https://gruntjs.com/">grunt</a> a long time ago i fell in love. But every project you had the hassle of setting up all the tasks you want. And the basics is just building javascript (using babel), uglyfying on production it and do the same on the css side of things. So much work, every time. Now comes <a href="https://symfony.com/doc/current/frontend.html">webpack encore</a>.</p>
+<p>Webpack became the thing that does is all. All in one config, well one for dev and one for production. And now we have two main files that do somewhat the same thing. Add <a href="http://sass-lang.com/">scss</a> support, and import fonts. Loaders, modules, and more and i hadn’t figured out what to do other than hope my build script works. If it won’t, just have to search and find the minute change that does the trick. Easy to say i sticked wilt <a href="https://gulpjs.com/">gulp</a>, i knew how to do one task at a time.</p>
+<h2>Symfony?</h2>
+<p>Webpack encore is built for <a href="https://symfony.com/">symfony</a>, but <strong>by no means are we gonna use that this time</strong>. So every reference to symfony is because the webpack encore docs are <a href="https://symfony.com/doc/current/frontend.html">there</a>. But in this example we are just gonna setup a basic <strong>html/css/javascript</strong> setup. I myself use the package now for a jekyll setup, standalone vue builds, clean html builds and, yes, some symfony projects.</p>
+<h2>Now for webpack encore.</h2>
+<p>Let’s go for broke, create a new folder and <code>npm init</code>. Hit ok on everything and install webpack encore.</p>
+<pre class="language-yaml"><code class="language-yaml">npm install @symfony/webpack<span class="token punctuation">-</span>encore</code></pre>
+<p>Next, setup the complete and wholesome webpack.config.cjs file.</p>
+<pre class="language-js"><code class="language-js"><span class="token keyword">var</span> Encore <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"@symfony/webpack-encore"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+Encore<span class="token punctuation">.</span><span class="token function">setOutputPath</span><span class="token punctuation">(</span><span class="token string">"web/build/"</span><span class="token punctuation">)</span>
+  <span class="token punctuation">.</span><span class="token function">setPublicPath</span><span class="token punctuation">(</span><span class="token string">"/build"</span><span class="token punctuation">)</span>
+  <span class="token punctuation">.</span><span class="token function">addEntry</span><span class="token punctuation">(</span><span class="token string">"app"</span><span class="token punctuation">,</span> <span class="token string">"./assets/js/app.js"</span><span class="token punctuation">)</span>
+  <span class="token punctuation">.</span><span class="token function">enableSassLoader</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+  <span class="token punctuation">.</span><span class="token function">autoProvidejQuery</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+  <span class="token punctuation">.</span><span class="token function">enableSourceMaps</span><span class="token punctuation">(</span><span class="token operator">!</span>Encore<span class="token punctuation">.</span><span class="token function">isProduction</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+  <span class="token punctuation">.</span><span class="token function">cleanupOutputBeforeBuild</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+module<span class="token punctuation">.</span>exports <span class="token operator">=</span> Encore<span class="token punctuation">.</span><span class="token function">getWebpackConfig</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>The simple way to put this is, it builds the entire webpack.config.cjs for you.</p>
+<p>Harder way is, it <strong>sets the output path</strong> of the files to a folder, we create, named <strong>web/build</strong>. The <strong>public path</strong> to use in javascript/css is /build. We <strong>add an entry</strong> named app, this uses the file we use as main javascript file. Like webpack uses. We are gonna <strong>enable the sass loader</strong>, i like sass. And just for kicks we <strong>auto provide jQuery</strong>. We <strong>enable source maps</strong> when we run not in production. And we <strong>clean the output before build</strong>, so the web/build folder gets emptied before scripts run.</p>
+<p>One extra thing, sass is not out of the box. Nobody don’t know if you use sass, less or just plain css so we need the pre-precessors for sass.</p>
+<pre class="language-yaml"><code class="language-yaml">npm install sass<span class="token punctuation">-</span>loader node<span class="token punctuation">-</span>sass</code></pre>
+<h2>Files</h2>
+<p>So in the build we use a couple of files, lets list them.</p>
+<pre class="language-yaml"><code class="language-yaml">assets/js/app.js
+assets/css/app.scss
+web/index.html</code></pre>
+<p>The index file I added in the <strong>web</strong> folder because i think the dev server uses the web folder as <strong>base folder</strong>, like this symfony thing we wont mention. Lets just go along and set the up the files.</p>
+<h2>app.js</h2>
+<p>All the javascript gets set up in here.</p>
+<pre class="language-js"><code class="language-js"><span class="token keyword">import</span> <span class="token string">"./../css/app.scss"</span><span class="token punctuation">;</span></code></pre>
+<h2>app.scss</h2>
+<p>The css we use in the file</p>
+<pre class="language-css"><code class="language-css"><span class="token selector">body</span> <span class="token punctuation">{</span>
+  <span class="token property">background</span><span class="token punctuation">:</span> pink<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<h2>index.html</h2>
+<p>Basic html template, to see something when we check the page.</p>
+<pre class="language-html"><code class="language-html"><span class="token doctype"><span class="token punctuation">&lt;!</span><span class="token doctype-tag">doctype</span> <span class="token name">html</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>html</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>en<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">charset</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>UTF-8<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span>
+      <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>viewport<span class="token punctuation">"</span></span>
+      <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0<span class="token punctuation">"</span></span>
+    <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">http-equiv</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>X-UA-Compatible<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ie=edge<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>build/app.css<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">></span></span>Encore<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>head</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>build/app.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>html</span><span class="token punctuation">></span></span></code></pre>
+<h2>Setup scripts</h2>
+<p>Next up is setting up the scripts in the package.json file. These are here so we can easily access all the commands we need.</p>
+<pre class="language-json"><code class="language-json"><span class="token property">"scripts"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+  <span class="token property">"dev"</span><span class="token operator">:</span> <span class="token string">"encore dev --watch"</span><span class="token punctuation">,</span>
+  <span class="token property">"dev-server"</span><span class="token operator">:</span> <span class="token string">"encore dev-server --host 0.0.0.0 --disable-host-check --port 8080"</span><span class="token punctuation">,</span>
+  <span class="token property">"production"</span><span class="token operator">:</span> <span class="token string">"encore production"</span>
+<span class="token punctuation">}</span><span class="token punctuation">,</span></code></pre>
+<h2>Run the scripts</h2>
+<p>Next up we just run the dev script, and it generates three files in the <code>web/build</code> folder. An app.js (the name app comes from the entry key), app.css and manifest.json. The last we won’t use for now.</p>
+<pre class="language-yaml"><code class="language-yaml">npm run dev</code></pre>
+<h2>Dev server</h2>
+<p>And if we want to develop and build the site we setup the dev server. Great for development.</p>
+<pre class="language-yaml"><code class="language-yaml">npm run dev<span class="token punctuation">-</span>server</code></pre>
+<p>And when we go to <a href="http://0.0.0.0:8080">http://0.0.0.0:8080</a> as setup in the scripts in the package.json <strong>we see a nice pink page</strong>.</p>
+<h2>Production build</h2>
+<p>Next up, run for production, it will minify all the files and we are ready for production. If you want, you can just add the postcss and autoprefixer plugin for support, you can check that here.</p>
+<pre class="language-yaml"><code class="language-yaml">npm run production</code></pre>
+<h2>Create a basic page</h2>
+<p>Lets make things somewhat fancy, add some bootstrap and create a simple page you can see on the internet.</p>
+<pre class="language-yaml"><code class="language-yaml">npm i popper.js bootstrap@4.0.0<span class="token punctuation">-</span>beta.2 font<span class="token punctuation">-</span>awesome</code></pre>
+<h2>app.js</h2>
+<pre class="language-js"><code class="language-js"><span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"./../css/app.scss"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+window<span class="token punctuation">.</span>$ <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"jquery"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+window<span class="token punctuation">.</span>Popper <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"popper.js"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">require</span><span class="token punctuation">(</span><span class="token string">"bootstrap"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<h2>app.scss</h2>
+<pre class="language-scss"><code class="language-scss"><span class="token property"><span class="token variable">$fa-font-path</span></span><span class="token punctuation">:</span> <span class="token string">"~font-awesome/fonts"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">@import</span> <span class="token string">"~bootstrap/scss/bootstrap"</span><span class="token punctuation">;</span>
+<span class="token keyword">@import</span> <span class="token string">"~font-awesome/scss/font-awesome.scss"</span><span class="token punctuation">;</span></code></pre>
+<h2>index.html</h2>
+<pre class="language-html"><code class="language-html"><span class="token doctype"><span class="token punctuation">&lt;!</span><span class="token doctype-tag">doctype</span> <span class="token name">html</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>html</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>en<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">charset</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>UTF-8<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span>
+      <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>viewport<span class="token punctuation">"</span></span>
+      <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0<span class="token punctuation">"</span></span>
+    <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">http-equiv</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>X-UA-Compatible<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ie=edge<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>build/app.css<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">></span></span>Encore<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>head</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>container<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>br</span> <span class="token punctuation">/></span></span>
+      <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>jumbotron<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>...<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>build/app.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>html</span><span class="token punctuation">></span></span></code></pre>
+<h2>Small issues</h2>
+<p>I have to say i ran in to one issue, i didn’t get the fonts to load on my dev-server. But when i deployed it did. I did deploy to github pages so i did change my font path after run for production.</p>
+<h2>Next, your turn!</h2>
+<p>I did just added the files to a basic html file, that’s cool but we use frameworks and cool stuff to build our websites now. No problem. This is just the setup for basic javascipt/css builds without the hassle. If you want to add <a href="https://symfony.com/doc/current/frontend/encore/vuejs.html">vue</a> support or build a <a href="https://symfony.com/doc/current/frontend/encore/reactjs.html">react</a> app you can just add those. Let’s see what you can do, you can surely let me know.</p>
+<p>My example
+I typed code when i wrote my example, i did put it on the github so you can check it out, <a href="https://github.com/disjfa/encore">here</a>. The example page can be seen <a href="https://disjfa.github.io/encore/">here</a>.</p>
+ 
+<br />
+Photo by <a href="https://unsplash.com/photos/pPquxoraq_M?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Ezra Jeffrey</a> on
+<a
+  href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
+  >Unsplash</a
+>
+
+
+          </div>
+          <div class="col-md-4">
+            <div class="bg-dark py-3 px-3 my-3">
+              <h3>
+                <i class="fa fa-fw fa-tags"></i>
+                Categories
+              </h3>
+              <hr class="bg-light" />
+              <div class="d-flex flex-wrap gap-2">
+  
+  <a
+    href="/category/bootstrap/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    bootstrap (8)
+  </a>
+  
+  <a
+    href="/category/codepen/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    codepen (2)
+  </a>
+  
+  <a
+    href="/category/css/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    css (15)
+  </a>
+  
+  <a
+    href="/category/css-component/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    css-component (4)
+  </a>
+  
+  <a
+    href="/category/css-template/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    css-template (4)
+  </a>
+  
+  <a
+    href="/category/github/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    github (1)
+  </a>
+  
+  <a
+    href="/category/glynn-admin/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    glynn-admin (1)
+  </a>
+  
+  <a
+    href="/category/javascript/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    javascript (5)
+  </a>
+  
+  <a
+    href="/category/medium/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    medium (17)
+  </a>
+  
+  <a
+    href="/category/php/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    php (3)
+  </a>
+  
+  <a
+    href="/category/symfony/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    symfony (6)
+  </a>
+  
+  <a
+    href="/category/vue-plugin/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    vue-plugin (4)
+  </a>
+  
+  <a
+    href="/category/vue-template/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    vue-template (1)
+  </a>
+  
+  <a
+    href="/category/vuejs/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    vuejs (9)
+  </a>
+  
+  <a
+    href="/category/webpack/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    webpack (1)
+  </a>
+  
+  <a
+    href="/category/wordpress/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    wordpress (1)
+  </a>
+  
+</div>
+
+            </div>
+            <div class="bg-dark py-3 px-3 my-3">
+              <h3>
+                <i class="fa fa-fw fa-cubes"></i>
+                Projects
+              </h3>
+              <hr class="bg-light" />
+              
+              <a class="d-block py-2" href="/projects/glynn-admin/">
+                Glynn admin
+              </a>
+              
+              <a class="d-block py-2" href="/projects/ryoko-headers/">
+                Ryoko headers
+              </a>
+              
+              <a class="d-block py-2" href="/projects/vue-minesweeper/">
+                Vue minesweeper
+              </a>
+              
+              <a class="d-block py-2" href="/projects/10k-2016/">
+                10k 2016
+              </a>
+              
+              <a class="d-block py-2" href="/projects/bootstrap-tricks/">
+                Bootstrap tricks
+              </a>
+              
+              <a class="d-block py-2" href="/projects/dimme-jour/">
+                Dimme jour
+              </a>
+              
+              <a class="d-block py-2" href="/projects/fluent-bootstrap/">
+                Fluent bootstrap
+              </a>
+              
+              <a class="d-block py-2" href="/projects/glynn-admin-symfony/">
+                Glynn admin symfony4 edition
+              </a>
+              
+              <a class="d-block py-2" href="/projects/hella-hero/">
+                Hella hero
+              </a>
+              
+              <a class="d-block py-2" href="/projects/lyara-menu/">
+                Lyara menu
+              </a>
+              
+              <a class="d-block py-2" href="/projects/refero-list/">
+                Refero list
+              </a>
+              
+              <a class="d-block py-2" href="/projects/vue-route-timeline/">
+                Vue route timeline
+              </a>
+              
+              <a class="d-block py-2" href="/projects/vuetify-sidebar-template/">
+                Vuetify sidebar template
+              </a>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer role="contentinfo" class="border-top border-5 border-dark py-3">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <p class="text-right">
+          <a
+            href="#"
+            class="js-share"
+            data-title=""
+            data-text=""
+            aria-label="Share this page"
+          >
+            <i class="fa fa-share-alt"></i>
+            Share
+          </a>
+          | subscribe
+          <a href="/feed.xml">
+            <i class="fa fa-rss"></i>
+            via RSS
+          </a>
+          | connect
+          <a href="https://github.com/disjfa/disjfa.github.io">
+            <i class="fab fa-github"></i>
+            on gitbub
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

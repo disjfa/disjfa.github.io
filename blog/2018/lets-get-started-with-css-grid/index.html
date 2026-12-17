@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+<meta
+  name="viewport"
+  content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+/>
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  href="/feed.xml"
+/>
+
+<meta property="og:title" content="Lets get started with css grid" />
+<meta property="og:description" content="Css grid, introduced ages ago in internet explorer 10 with their own rules is now probably in your browse. We want to get started with it and check how far we can go in browsers. And still thinking about some IE11 uses. They are there. You can check a full example of the finished example." />
+<meta property="og:image" content="/img/headers/ruslan-bardash-6VASpxg.jpeg" />
+<meta property="og:site_name" content="disjfa.github.io" />
+<meta property="og:type" content="article" />
+
+<title>Lets get started with css grid | disjfa.github.io</title>
+<link rel="stylesheet" href="/build/main.css" />
+<script src="/build/runtime.js" defer></script>
+<script src="/build/main.js" defer></script>
+
+<link rel="icon" type="image/x-icon" href="/icon/favicon.ico" />
+<link
+  rel="icon"
+  type="image/png"
+  sizes="16x16"
+  href="/icon/favicon-16x16.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="32x32"
+  href="/icon/favicon-32x32.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="48x48"
+  href="/icon/favicon-48x48.png"
+/>
+<link rel="manifest" href="/icon/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#fff" />
+<meta name="application-name" content="disjfa.nl" />
+<link
+  rel="apple-touch-icon"
+  sizes="57x57"
+  href="/icon/apple-touch-icon-57x57.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="60x60"
+  href="/icon/apple-touch-icon-60x60.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="72x72"
+  href="/icon/apple-touch-icon-72x72.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="76x76"
+  href="/icon/apple-touch-icon-76x76.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="114x114"
+  href="/icon/apple-touch-icon-114x114.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="120x120"
+  href="/icon/apple-touch-icon-120x120.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="144x144"
+  href="/icon/apple-touch-icon-144x144.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="152x152"
+  href="/icon/apple-touch-icon-152x152.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="167x167"
+  href="/icon/apple-touch-icon-167x167.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="180x180"
+  href="/icon/apple-touch-icon-180x180.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="1024x1024"
+  href="/icon/apple-touch-icon-1024x1024.png"
+/>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+/>
+<meta name="apple-mobile-web-app-title" content="disjfa" />
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-640x1136.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-1136x640.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-750x1334.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-1334x750.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1125x2436.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2436x1125.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1170x2532.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2532x1170.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1179x2556.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2556x1179.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-828x1792.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-1792x828.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1242x2688.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2688x1242.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1242x2208.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2208x1242.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1284x2778.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2778x1284.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1290x2796.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2796x1290.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1488x2266.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2266x1488.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1536x2048.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2048x1536.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1620x2160.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2160x1620.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 820px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1640x2160.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 820px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2160x1640.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1668x2388.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2388x1668.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1668x2224.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2224x1668.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-2048x2732.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2732x2048.png"
+/>
+<meta name="msapplication-TileColor" content="#000" />
+<meta name="msapplication-TileImage" content="/icon/mstile-144x144.png" />
+<meta name="msapplication-config" content="/icon/browserconfig.xml" />
+<link rel="yandex-tableau-widget" href="/icon/yandex-browser-manifest.json" />
+
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">disjfa.github.io</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#main-nav"
+      aria-controls="main-nav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item">
+          <a
+            href="/blog/index.html"
+            class="nav-link"
+          >
+            <i class="fa-regular fa-fw fa-newspaper"></i>
+            Blog
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href="/projects/index.html"
+          >
+            <i class="fa fa-fw fa-cubes"></i>
+
+            Projects
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main role="main">
+      
+      <div class="ryoko" style="background-image: url(/img/headers/ruslan-bardash-6VASpxg.jpeg)">
+        <div class="ryoko-shade ryoko-body"></div>
+      </div>
+      
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 my-3">
+            <a
+              href="#"
+              class="float-end btn btn-outline-secondary js-share"
+              data-title="Lets get started with css grid"
+              data-text="Css grid, introduced ages ago in internet explorer 10 with their own rules is now probably in your browse. We want to get started with it and check how far we can go in browsers. And still thinking about some IE11 uses. They are there. You can check a full example of the finished example."
+              data-url="/blog/2018/lets-get-started-with-css-grid/"
+              aria-label="Share this page"
+            >
+              <i class="fa fa-share-alt"></i>
+            </a>
+            <h1>Lets get started with css grid</h1>
+
+            
+            <p class="text-muted mb-2">
+              <small>8 augustus 2018</small>
+            </p>
+             
+<div>
+  <a
+    href="/category/medium/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >medium</a
+  >
+  
+  <a
+    href="/category/css/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >css</a
+  >
+  
+  <a
+    href="/category/symfony/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >symfony</a
+  >
+  </div>
+
+ <p>Css grid, introduced ages ago in internet explorer 10 with their own rules is now probably in your browse. We want to get started with it and check how far we can go in browsers. And still thinking about some IE11 uses. They are there. You can check a full example of the finished example <a href="https://disjfa.github.io/bootstrap-tricks/grid-it/">here</a>.</p>
+<p>I once wrote a short story on <a href="https://medium.com/@disjfa/writing-an-admin-template-in-14-lines-of-css-using-bootstrap-786277da50a4">writing an admin template in just 14 lines of css</a>. Now i was reading about css grid and it sounds cool. So let’s redo that story, using css grid.</p>
+<h2>Some examples</h2>
+<p>As a started using css grid there are a lot of sites helping you get started. <a href="https://gridbyexample.com/">Grid by Example</a> has useful examples. And off <a href="https://css-tricks.com/snippets/css/complete-guide-grid/">course A Complete Guide to Grid</a> is useful.</p>
+<h2>Admin template</h2>
+<p>I started with an admin template because it has some potential. So lets start typing. I started using a <a href="https://css-tricks.com/snippets/css/complete-guide-grid/#article-header-id-14">grid-template-areas</a>. Built up my site and setup some positions on my grid.</p>
+<pre class="language-scss"><code class="language-scss"><span class="token selector">.grid </span><span class="token punctuation">{</span>
+  <span class="token property">height</span><span class="token punctuation">:</span> 100vh<span class="token punctuation">;</span>
+  <span class="token property">width</span><span class="token punctuation">:</span> 100vw<span class="token punctuation">;</span>
+  <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> 250px auto<span class="token punctuation">;</span>
+  <span class="token property">grid-template-rows</span><span class="token punctuation">:</span> 100px auto 100px<span class="token punctuation">;</span>
+  <span class="token property">grid-gap</span><span class="token punctuation">:</span> 10px<span class="token punctuation">;</span>
+  <span class="token property">grid-template-areas</span><span class="token punctuation">:</span>
+    <span class="token string">"sidebar header"</span>
+    <span class="token string">"sidebar main"</span>
+    <span class="token string">"sidebar footer"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token selector">.sidebar </span><span class="token punctuation">{</span>
+    <span class="token property">grid-area</span><span class="token punctuation">:</span> sidebar<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+...</code></pre>
+<p>Cool, setup a small grid. Full screen. Let’s go!</p>
+<h2>Postcss and autoprefixer.</h2>
+<p>Next i found a story on <a href="https://css-tricks.com/css-grid-in-ie-css-grid-and-the-new-autoprefixer/">CSS Grid in IE</a>. And installed the <a href="https://github.com/postcss/autoprefixer">autoprefixer</a>. There you have to setup the autoprefixer to enable css grid support, easy. I added a postcss.config.js in my project with this;</p>
+<pre class="language-js"><code class="language-js">module<span class="token punctuation">.</span>exports <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token literal-property property">plugins</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token literal-property property">autoprefixer</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      <span class="token literal-property property">grid</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+<h2>You need to test every fix with Grid in IE</h2>
+<p>One line of code on the autoprefixer page told me to test always on internet explorer first, so i did. And it broke a bit. I don’t know why, but it broke. It did not take my width and height. It got worse when i started adding responsive media queries. Some things did not load or just exploded on IE. Let’s go back to the drawing board.</p>
+<p>I don’t know what i did wrong or where i could fix this, i could probably fix it somewhere but i couldn’t find where. So i went back to the drawing board.</p>
+<p>I found a nice article on when and where i can <a href="https://rachelandrew.co.uk/archives/2016/11/26/should-i-try-to-use-the-ie-implementation-of-css-grid-layout/">try to use the IE implementation of CSS Grid Layout</a>. Some things should work with the autoprefixer but i just wanted to use tested properties.</p>
+<blockquote>
+<p>You need to test every fix with Grid in IE</p>
+</blockquote>
+<h2>Let’s get started, again</h2>
+<p>So i got started again, i do use bootstrap for some scss values. First up setup a fallback layout.</p>
+<pre class="language-scss"><code class="language-scss"><span class="token selector">.grid </span><span class="token punctuation">{</span>
+  <span class="token property">padding-left</span><span class="token punctuation">:</span> <span class="token variable">$spacer</span><span class="token punctuation">;</span>
+  <span class="token property">padding-right</span><span class="token punctuation">:</span> <span class="token variable">$spacer</span><span class="token punctuation">;</span>
+  <span class="token property">max-width</span><span class="token punctuation">:</span> 1140px<span class="token punctuation">;</span>
+  <span class="token property">margin</span><span class="token punctuation">:</span> 0 auto<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Now the template can be seen as in a mobile view as a fallback. Next up, setup a grid on a viewport of 768px width. Again, usings scss.</p>
+<pre class="language-scss"><code class="language-scss"><span class="token atrule"><span class="token rule">@media</span> screen <span class="token operator">and</span> <span class="token punctuation">(</span><span class="token property">min-width</span><span class="token punctuation">:</span> 768px<span class="token punctuation">)</span></span> <span class="token punctuation">{</span>
+  <span class="token selector">.grid </span><span class="token punctuation">{</span>
+    <span class="token property">padding</span><span class="token punctuation">:</span> 0<span class="token punctuation">;</span>
+    <span class="token property">display</span><span class="token punctuation">:</span> grid<span class="token punctuation">;</span>
+    <span class="token property">grid-template-columns</span><span class="token punctuation">:</span> 300px 10px 1fr<span class="token punctuation">;</span>
+    <span class="token property">grid-template-rows</span><span class="token punctuation">:</span> min-content 10px 1fr 10px min-content<span class="token punctuation">;</span>
+    <span class="token property">height</span><span class="token punctuation">:</span> 100vh<span class="token punctuation">;</span>
+    <span class="token property">max-width</span><span class="token punctuation">:</span> 100%<span class="token punctuation">;</span>
+    <span class="token selector"><span class="token parent important">&amp;</span>-sidebar,
+    <span class="token parent important">&amp;</span>-header,
+    <span class="token parent important">&amp;</span>-content </span><span class="token punctuation">{</span>
+      <span class="token property">overflow</span><span class="token punctuation">:</span> auto<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token selector"><span class="token parent important">&amp;</span>-sidebar </span><span class="token punctuation">{</span>
+      <span class="token property">grid-column</span><span class="token punctuation">:</span> 1<span class="token punctuation">;</span>
+      <span class="token property">grid-row</span><span class="token punctuation">:</span> 1/6<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token selector"><span class="token parent important">&amp;</span>-header </span><span class="token punctuation">{</span>
+      <span class="token property">grid-column</span><span class="token punctuation">:</span> 3<span class="token punctuation">;</span>
+      <span class="token property">grid-row</span><span class="token punctuation">:</span> 1<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token selector"><span class="token parent important">&amp;</span>-content </span><span class="token punctuation">{</span>
+      <span class="token property">grid-column</span><span class="token punctuation">:</span> 3<span class="token punctuation">;</span>
+      <span class="token property">grid-row</span><span class="token punctuation">:</span> 3<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token selector"><span class="token parent important">&amp;</span>-footer </span><span class="token punctuation">{</span>
+      <span class="token property">grid-column</span><span class="token punctuation">:</span> 3<span class="token punctuation">;</span>
+      <span class="token property">grid-row</span><span class="token punctuation">:</span> 5<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Reset the grid, add some columns and rows. Setting up an admin like setup, placing the sidebar on the left and a header, content and footer on the right. Next up re-run on the internet explorer browser. And it actually works.</p>
+<h2>min-content</h2>
+<p>I was typing and testing the grid and it worked, but my header just would not fit and i found a nice property. Min-height. It will fit the content as it will just fit. Minimum height. Cool for usage, and still works on the older browsers.</p>
+<h2>Example</h2>
+<p>I have an example <a href="https://disjfa.github.io/bootstrap-tricks/grid-it/">here</a>. I also added a quick navigation trick for the navigation, it places itself on the bottom on smaller screens. The rest is as is.</p>
+<h2>Use it</h2>
+<p>As seen here, we can use this. And please do. I setup an admin interface, but you can use it for all the layouts in the world. Just start it up and set up in your project. It is supported in most browsers, just keep in mind to test it on your minimum browser you want to target. And enjoy making cool stuff.</p>
+ 
+<br />
+Photo by <a href="https://unsplash.com/photos/Jqk3VXErDF0?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Ruslan Bardash</a> on
+<a
+  href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
+  >Unsplash</a
+>
+
+
+          </div>
+          <div class="col-md-4">
+            <div class="bg-dark py-3 px-3 my-3">
+              <h3>
+                <i class="fa fa-fw fa-tags"></i>
+                Categories
+              </h3>
+              <hr class="bg-light" />
+              <div class="d-flex flex-wrap gap-2">
+  
+  <a
+    href="/category/bootstrap/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    bootstrap (8)
+  </a>
+  
+  <a
+    href="/category/codepen/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    codepen (2)
+  </a>
+  
+  <a
+    href="/category/css/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    css (15)
+  </a>
+  
+  <a
+    href="/category/css-component/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    css-component (4)
+  </a>
+  
+  <a
+    href="/category/css-template/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    css-template (4)
+  </a>
+  
+  <a
+    href="/category/github/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    github (1)
+  </a>
+  
+  <a
+    href="/category/glynn-admin/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    glynn-admin (1)
+  </a>
+  
+  <a
+    href="/category/javascript/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    javascript (5)
+  </a>
+  
+  <a
+    href="/category/medium/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    medium (17)
+  </a>
+  
+  <a
+    href="/category/php/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    php (3)
+  </a>
+  
+  <a
+    href="/category/symfony/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    symfony (6)
+  </a>
+  
+  <a
+    href="/category/vue-plugin/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    vue-plugin (4)
+  </a>
+  
+  <a
+    href="/category/vue-template/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    vue-template (1)
+  </a>
+  
+  <a
+    href="/category/vuejs/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    vuejs (9)
+  </a>
+  
+  <a
+    href="/category/webpack/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    webpack (1)
+  </a>
+  
+  <a
+    href="/category/wordpress/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    wordpress (1)
+  </a>
+  
+</div>
+
+            </div>
+            <div class="bg-dark py-3 px-3 my-3">
+              <h3>
+                <i class="fa fa-fw fa-cubes"></i>
+                Projects
+              </h3>
+              <hr class="bg-light" />
+              
+              <a class="d-block py-2" href="/projects/glynn-admin/">
+                Glynn admin
+              </a>
+              
+              <a class="d-block py-2" href="/projects/ryoko-headers/">
+                Ryoko headers
+              </a>
+              
+              <a class="d-block py-2" href="/projects/vue-minesweeper/">
+                Vue minesweeper
+              </a>
+              
+              <a class="d-block py-2" href="/projects/10k-2016/">
+                10k 2016
+              </a>
+              
+              <a class="d-block py-2" href="/projects/bootstrap-tricks/">
+                Bootstrap tricks
+              </a>
+              
+              <a class="d-block py-2" href="/projects/dimme-jour/">
+                Dimme jour
+              </a>
+              
+              <a class="d-block py-2" href="/projects/fluent-bootstrap/">
+                Fluent bootstrap
+              </a>
+              
+              <a class="d-block py-2" href="/projects/glynn-admin-symfony/">
+                Glynn admin symfony4 edition
+              </a>
+              
+              <a class="d-block py-2" href="/projects/hella-hero/">
+                Hella hero
+              </a>
+              
+              <a class="d-block py-2" href="/projects/lyara-menu/">
+                Lyara menu
+              </a>
+              
+              <a class="d-block py-2" href="/projects/refero-list/">
+                Refero list
+              </a>
+              
+              <a class="d-block py-2" href="/projects/vue-route-timeline/">
+                Vue route timeline
+              </a>
+              
+              <a class="d-block py-2" href="/projects/vuetify-sidebar-template/">
+                Vuetify sidebar template
+              </a>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer role="contentinfo" class="border-top border-5 border-dark py-3">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <p class="text-right">
+          <a
+            href="#"
+            class="js-share"
+            data-title=""
+            data-text=""
+            aria-label="Share this page"
+          >
+            <i class="fa fa-share-alt"></i>
+            Share
+          </a>
+          | subscribe
+          <a href="/feed.xml">
+            <i class="fa fa-rss"></i>
+            via RSS
+          </a>
+          | connect
+          <a href="https://github.com/disjfa/disjfa.github.io">
+            <i class="fab fa-github"></i>
+            on gitbub
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  
+  <title>disjfa.github.io</title>
+  <subtitle>Project website. All my projects bundled into one, here you can check out my projects and check what you want to use maybe. I like to use css, javascript, npm, bootstrap, symfony, 11ty and such.</subtitle>
+  <link href="https://disjfa.github.io/feed.xml" rel="self" />
+  <link href="https://disjfa.github.io/" />
+  <updated>2026-12-16T23:17:01Z</updated>
+  <id>https://disjfa.github.io/</id>
+  <author>
+    <name>Your Name</name>
+  </author>
+  <entry>
+    <title>Writing an admin template in 14 lines of css…. using bootstrap</title>
+    <link href="https://disjfa.github.io/blog/2016/writing-an-admin-template-in-14-lines-of-css-using-bootstrap/" />
+    <updated>2016-12-28T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2016/writing-an-admin-template-in-14-lines-of-css-using-bootstrap/</id>
+    <content type="html">&lt;p&gt;When i went to work the other day i found it amusing there are hundreds and hundreds of admin theme packs on all sorts of websites to find. I use some of them, i don’t like them. They work, as a presentation piece. But are full of bloated styles of yonder year when support should be this or that. Or can we please use 10 different kinds of editors just to use.&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/writing-an-admin-template-in-14-lines-of-css-using-bootstrap-786277da50a4&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Using vue.js in existing websites, the easy way.</title>
+    <link href="https://disjfa.github.io/blog/2017/using-vue-js-in-existing-websites-the-easy-way/" />
+    <updated>2017-01-20T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2017/using-vue-js-in-existing-websites-the-easy-way/</id>
+    <content type="html">&lt;p&gt;Lets say you have a website, a blog, a corporate website. But you want to expand to new horizons. But alas, you cannot rewrite the entire website in a day. But you want to skip the hassle of just figuring out how to dynamically fix and use a jQuery component. Just start, i say!&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/using-vue-js-in-existing-websites-the-easy-way-d46cd1f0c945&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Animate a bootstrap carousel</title>
+    <link href="https://disjfa.github.io/blog/2017/animate-a-open-and-closing-element-using-bootstraps-collapse/" />
+    <updated>2017-02-09T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2017/animate-a-open-and-closing-element-using-bootstraps-collapse/</id>
+    <content type="html">&lt;p&gt;So this bootstrap has a collapse plugin. It can open and close an element. But now i want a menu, item, panel, card, page, list, etc… open and close using some sort of arrow.&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/animate-a-open-and-closing-element-using-bootstraps-collapse-79540f641a8e&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Creating navigation using vue router</title>
+    <link href="https://disjfa.github.io/blog/2017/creating-navigation-using-vue-router/" />
+    <updated>2017-03-30T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2017/creating-navigation-using-vue-router/</id>
+    <content type="html">&lt;p&gt;So i was using vue router the other day and i did not like to manually set up a routed, then having to create a piece of html in my navigation to actually link to that route. Too much hassle. Lets make this easier.&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/creating-navigation-using-vue-router-59d0b12ab75f&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Animate a bootstrap carousel</title>
+    <link href="https://disjfa.github.io/blog/2017/animate-a-bootstrap-carousel/" />
+    <updated>2017-03-30T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2017/animate-a-bootstrap-carousel/</id>
+    <content type="html">&lt;p&gt;If you don’t like to read but see the a working example you can just check it out here. Otherwise, enjoy the read and check it out anyway after the read.&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/animate-a-bootstrap-carousel-8a2113a003e9&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Let’s buid a vue app</title>
+    <link href="https://disjfa.github.io/blog/2017/lets-buid-a-vue-app/" />
+    <updated>2017-05-18T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2017/lets-buid-a-vue-app/</id>
+    <content type="html">&lt;p&gt;Ok, so i have some stories and now it is time to sum them the * up! Let’s buid an app, an easy app wich explains some more of this vue people are talking about.&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/lets-buid-a-vue-app-f79818c499c4&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Let’s route a vue app</title>
+    <link href="https://disjfa.github.io/blog/2017/lets-route-a-vue-app/" />
+    <updated>2017-09-14T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2017/lets-route-a-vue-app/</id>
+    <content type="html">&lt;p&gt;So last time we installed vue and started with a template in Let’s buid a vue app. Now we need to setup some pages, vue uses vue-router 2 to route page. Let’s check it out.&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/lets-route-a-vue-app-aa9c3f3dbdf8&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Introducing: Vue route timeline</title>
+    <link href="https://disjfa.github.io/blog/2017/introducing-vue-route-timeline/" />
+    <updated>2017-09-14T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2017/introducing-vue-route-timeline/</id>
+    <content type="html">&lt;p&gt;Why are we building a timeline, i heard about a timeline feature on the internet and got excited. That project did’t come together so i wanted to make something using Vue.js, vuex and vue-router.&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/introducing-vue-route-timeline-4d063eb09bc4&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Let’s store some data in a vue app</title>
+    <link href="https://disjfa.github.io/blog/2017/lets-store-some-data-in-a-vue/" />
+    <updated>2017-10-11T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2017/lets-store-some-data-in-a-vue/</id>
+    <content type="html">&lt;p&gt;So we started with a template in Let’s buid a vue app. Then we added some routes in Let’s route a vue app. Now we need to store some data in the app, we use vuex to store it. Let’s check it out.&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/lets-store-some-data-in-a-vue-app-808d8b86cb79&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Animate with Intersection­Observer</title>
+    <link href="https://disjfa.github.io/blog/2017/animate-with-intersection-observer/" />
+    <updated>2017-11-08T23:17:01Z</updated>
+    <id>https://disjfa.github.io/blog/2017/animate-with-intersection-observer/</id>
+    <content type="html">&lt;p&gt;Ever wanted to add an animation when an items gets in view on your site. The guys making up the internet figured that out with the Intersection ­Observer API. Lets read, or just check my demo and than read on.&lt;/p&gt;
+&lt;p&gt;Check out my article on &lt;a href=&quot;https://medium.com/@disjfa/animate-with-intersection-observer-f12c50d9544d&quot;&gt;medium&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+</feed>

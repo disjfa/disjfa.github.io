@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+<meta
+  name="viewport"
+  content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+/>
+<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  href="/feed.xml"
+/>
+
+<meta property="og:title" content="Vue, creating custom component" />
+<meta property="og:description" content="We have already started making a vue app. Now let&#39;s go and try and make a custom component using vuejs. It could be useful they said." />
+<meta property="og:image" content="/img/headers/photo-1543966888-7c1dc482a810.jpg" />
+<meta property="og:site_name" content="disjfa.github.io" />
+<meta property="og:type" content="article" />
+
+<title>Vue, creating custom component | disjfa.github.io</title>
+<link rel="stylesheet" href="/build/main.css" />
+<script src="/build/runtime.js" defer></script>
+<script src="/build/main.js" defer></script>
+
+<link rel="icon" type="image/x-icon" href="/icon/favicon.ico" />
+<link
+  rel="icon"
+  type="image/png"
+  sizes="16x16"
+  href="/icon/favicon-16x16.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="32x32"
+  href="/icon/favicon-32x32.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="48x48"
+  href="/icon/favicon-48x48.png"
+/>
+<link rel="manifest" href="/icon/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#fff" />
+<meta name="application-name" content="disjfa.nl" />
+<link
+  rel="apple-touch-icon"
+  sizes="57x57"
+  href="/icon/apple-touch-icon-57x57.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="60x60"
+  href="/icon/apple-touch-icon-60x60.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="72x72"
+  href="/icon/apple-touch-icon-72x72.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="76x76"
+  href="/icon/apple-touch-icon-76x76.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="114x114"
+  href="/icon/apple-touch-icon-114x114.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="120x120"
+  href="/icon/apple-touch-icon-120x120.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="144x144"
+  href="/icon/apple-touch-icon-144x144.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="152x152"
+  href="/icon/apple-touch-icon-152x152.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="167x167"
+  href="/icon/apple-touch-icon-167x167.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="180x180"
+  href="/icon/apple-touch-icon-180x180.png"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="1024x1024"
+  href="/icon/apple-touch-icon-1024x1024.png"
+/>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+/>
+<meta name="apple-mobile-web-app-title" content="disjfa" />
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-640x1136.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-1136x640.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-750x1334.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-1334x750.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1125x2436.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2436x1125.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1170x2532.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2532x1170.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1179x2556.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2556x1179.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-828x1792.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-1792x828.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1242x2688.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2688x1242.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1242x2208.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2208x1242.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1284x2778.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2778x1284.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1290x2796.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2796x1290.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1488x2266.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2266x1488.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1536x2048.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2048x1536.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1620x2160.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2160x1620.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 820px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1640x2160.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 820px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2160x1640.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1668x2388.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2388x1668.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-1668x2224.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2224x1668.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+  href="/icon/apple-touch-startup-image-2048x2732.png"
+/>
+<link
+  rel="apple-touch-startup-image"
+  media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+  href="/icon/apple-touch-startup-image-2732x2048.png"
+/>
+<meta name="msapplication-TileColor" content="#000" />
+<meta name="msapplication-TileImage" content="/icon/mstile-144x144.png" />
+<meta name="msapplication-config" content="/icon/browserconfig.xml" />
+<link rel="yandex-tableau-widget" href="/icon/yandex-browser-manifest.json" />
+
+
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">disjfa.github.io</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#main-nav"
+      aria-controls="main-nav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item">
+          <a
+            href="/blog/index.html"
+            class="nav-link"
+          >
+            <i class="fa-regular fa-fw fa-newspaper"></i>
+            Blog
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href="/projects/index.html"
+          >
+            <i class="fa fa-fw fa-cubes"></i>
+
+            Projects
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main role="main">
+      
+      <div class="ryoko" style="background-image: url(/img/headers/photo-1543966888-7c1dc482a810.jpg)">
+        <div class="ryoko-shade ryoko-body"></div>
+      </div>
+      
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8 my-3">
+            <a
+              href="#"
+              class="float-end btn btn-outline-secondary js-share"
+              data-title="Vue, creating custom component"
+              data-text="We have already started making a vue app. Now let&#39;s go and try and make a custom component using vuejs. It could be useful they said."
+              data-url="/blog/2019/vue-creating-custom-component/"
+              aria-label="Share this page"
+            >
+              <i class="fa fa-share-alt"></i>
+            </a>
+            <h1>Vue, creating custom component</h1>
+
+            
+            <p class="text-muted mb-2">
+              <small>14 mei 2019</small>
+            </p>
+             
+<div>
+  <a
+    href="/category/medium/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >medium</a
+  >
+  
+  <a
+    href="/category/vuejs/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >vuejs</a
+  >
+  
+  <a
+    href="/category/vue-plugin/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+    >vue-plugin</a
+  >
+  </div>
+
+ <p>We have already started making a vue app. Now let's go and try and make a custom component using vuejs. It could be useful they said.</p>
+<p>Now just to get started. Most of the issues and items we are discussing today i learned in a talk about vue. You can checkout the talk here.</p>
+<div class="ratio ratio-16x9">
+<iframe src="https://www.youtube.com/embed/WH_zrZpMtCE" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<h3>The goal</h3>
+<p>The goal of today is that we create a full component that can be reused by anyone. Such a wonderful thing of just making a piece of script anyone can include in a vue project. Using a build script or just include some js from the internet. The result i have is a minesweeper clone. You can check it out on my <a href="https://codepen.io/disjfa/pen/axdmob">codepen</a> or <a href="https://vue-minesweeper.js.org/">demo site</a>, also <a href="https://github.com/disjfa/vue-minesweeper">github</a>. So as a demo this is what we end up with when we have all external javascript.</p>
+<h3>Example</h3>
+<pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://cdn.jsdelivr.net/npm/vue<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://unpkg.com/vue-minesweeper<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
+<p>Add some html</p>
+<pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>app<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>minesweeper-game</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
+<p>And a piece of javascript</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">var</span> app <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Vue</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+app<span class="token punctuation">.</span><span class="token function">$mount</span><span class="token punctuation">(</span><span class="token string">"#app"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<h3>Seems simple enough!</h3>
+<p>So cool, let's get this thing started. First of we need a project, we use <a href="https://cli.vuejs.org/">vue cli</a> as we should! Just go through the steps as you know.</p>
+<pre class="language-yaml"><code class="language-yaml">vue create my<span class="token punctuation">-</span>project</code></pre>
+<p>Cool, a project. Next we move the <code>src</code> folder to a docs folder, we like docs. We use the setup as they should but on another folder. Next up we need to tell npm to do just that so we change the scripts in the <code>package.json</code>.</p>
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"scripts"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"build"</span><span class="token operator">:</span> <span class="token string">"vue-cli-service build --target lib --name VueMyProject src/index.js"</span><span class="token punctuation">,</span>
+    <span class="token property">"build:docs"</span><span class="token operator">:</span> <span class="token string">"vue-cli-service build ./docs/main"</span><span class="token punctuation">,</span>
+    <span class="token property">"serve"</span><span class="token operator">:</span> <span class="token string">"vue-cli-service serve ./docs/main"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>To check, the new <code>build</code> script is linked to the <code>src</code> folder, als it should. But now we also add the <code>--target lib</code> and the <code>--name VueMyProject</code>. This is to say we want to eventually need to build the project as a library, with the name <code>VueMyProject </code>.</p>
+<p>The <code>build:docs</code> command builds the docs. The docs we use and abuse for testing the new component. Also we need to serve the files for local development. Useful!</p>
+<p>Before we start, we are gonna add a new <code>src</code> folder and a <code>src/index.js</code> main file. This is the start point of the component we are building. As we are making components also add a component in <code>src/components/MyComponent.vue</code>. This can be a basic component, you know how to get that started. Code!</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> Vue <span class="token keyword">from</span> <span class="token string">"vue"</span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> MyComponent <span class="token keyword">from</span> <span class="token string">"./components/MyComponent.vue"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">function</span> <span class="token function">install</span><span class="token punctuation">(</span><span class="token parameter">Vue<span class="token punctuation">,</span> options <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  Vue<span class="token punctuation">.</span><span class="token function">component</span><span class="token punctuation">(</span>MyComponent<span class="token punctuation">,</span> MyComponent<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">typeof</span> window <span class="token operator">!==</span> <span class="token string">"undefined"</span> <span class="token operator">&amp;&amp;</span> window<span class="token punctuation">.</span>Vue <span class="token operator">&amp;&amp;</span> window<span class="token punctuation">.</span>Vue <span class="token operator">===</span> Vue<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token function">install</span><span class="token punctuation">(</span>window<span class="token punctuation">.</span>Vue<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">export</span> <span class="token keyword">default</span> install<span class="token punctuation">;</span></code></pre>
+<h3>Digest</h3>
+<p>We import <code>Vue</code> from <code>'vue'</code>, we import the component we just built. Add a install function. Add a check if there is a <code>window</code>, this is for the check when we just include the script as a script on the page. It will automatically install the component when Vue is defined on the <code>window</code> aka browser. Last part is to export the install function to be used when we &quot;build&quot; a vue project and we do not have a global vue component yet.</p>
+<h3>Digest some more</h3>
+<p>Vue on window, project what not. What are we going on about. The first example is how we &quot;installed&quot; the component as above, in the example earlier. Next one is when we have the component on npm as example and we can import it in our project. Just like any other component in vue, example.</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> Vue <span class="token keyword">from</span> <span class="token string">'vue'</span><span class="token punctuation">;</span>
+<span class="token operator">...</span>
+<span class="token keyword">import</span> MyComponent <span class="token keyword">from</span> <span class="token string">'my-component'</span><span class="token punctuation">;</span>
+
+<span class="token operator">...</span>
+Vue<span class="token punctuation">.</span><span class="token function">use</span><span class="token punctuation">(</span>MyComponent<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>This import is useful, we can use that in our docs. But our docs won't use the final component, we want to test and build the component. So we change that statement like this</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> MyComponent <span class="token keyword">from</span> <span class="token string">"../scr"</span><span class="token punctuation">;</span></code></pre>
+<p>We just load the component from the src folder. This so we can use, play around and test the component. Awesome! Now we can just make, test and add on the component as we want. But the component is seperate from the docs. So we have a build for the docs, and for the &quot;main&quot; script. Nice, no hassle of making custom docs or adding weird builds to test or make the thing. Just all in one location we can test.</p>
+<p>So now it is up to you to build your docs and test/add some test cases to show your awesome component. At the end you can deploy those files to your gh-pages branch or <a href="https://js.org/">js.org</a> like we did on the minesweeper component. More on their website about that!</p>
+<h3>Fin!</h3>
+<p>This is basically the thing. But we won't end here. We want a bit on the nitty gritty. Dig deeper, the video earlier did that. <code>package.json</code></p>
+<h3>peerDependencies</h3>
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"peerDependencies"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"vue"</span><span class="token operator">:</span> <span class="token string">"^2.6.6"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>A way to get and set up dependencies is using <code>peerDependencies</code>. We know about <code>dependencies</code> and <code>devDependencies</code>. But a <code>peerDependencies</code>? This is checked when we only build a component but just want to mention that another one is needed. Like the example at the start, we include vue and then the component. If we would only include the latter we should get a mention that vue should be loaded also.</p>
+<h3>Deploy somewhere</h3>
+<p>Next we like to deploy somewhere. Somewhere, anywhere. Let's check <code>package.json</code>.</p>
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"main"</span><span class="token operator">:</span> <span class="token string">"dist/VueMinesweeper.umd.js"</span><span class="token punctuation">,</span>
+  <span class="token property">"browser"</span><span class="token operator">:</span> <span class="token string">"dist/VueMinesweeper.common.js"</span><span class="token punctuation">,</span>
+  <span class="token property">"unpkg"</span><span class="token operator">:</span> <span class="token string">"dist/VueMinesweeper.umd.min.js"</span><span class="token punctuation">,</span>
+  <span class="token property">"jsDelivr"</span><span class="token operator">:</span> <span class="token string">"dist/VueMinesweeper.umd.min.js"</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Main, the main file to be included when we added to the build scripts (<code>@import 'my-component'</code>) Browser, to be used as common js in the browser i suppose. Unpkg and jsDelivr, <a href="https://unpkg.com/">unpkg</a> and <a href="https://www.jsdelivr.com/">jsDelivr</a> are a website indexing and serving your npm modules for you, like a cdn but even more easier. In the first example I fetch vue from jsDeliver and my package from unpkg. So easy, just deploy you custom component and add you package name to the urls. So easy.</p>
+<h3>Small things</h3>
+<p>Components are awesome, but they have limitations. In a time i made a component using a <a href="https://vuex.vuejs.org/">vuex</a> store and a <a href="https://router.vuejs.org/">router</a>, but because a vuex store needs more setup, as does the router. So they cannot be &quot;just&quot; include in a plugin to be loaded from an external site. Well it could when we build up some more setup of add more bootstrap code. So be aware of what you like to build and keep those things in mind.</p>
+<h3>Even further</h3>
+<p>Yes, even more. There is lots more in the video above, small things to make life harder, like the <code>--report</code> flag on the build script. Check if your final package is actually as small as it could. Files in your <code>package.json</code> to only deploy files to npm that are actually needed. But i think i will just end things here.</p>
+<p>Just don't forget to checkout my example and maybe play some <a href="https://vue-minesweeper.js.org/">minesweeper</a>.</p>
+ 
+<br />
+Photo by <a href="https://unsplash.com/photos/oZMUrWFHOB4?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Paul Esch-Laurent</a> on
+<a
+  href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText"
+  >Unsplash</a
+>
+
+
+          </div>
+          <div class="col-md-4">
+            <div class="bg-dark py-3 px-3 my-3">
+              <h3>
+                <i class="fa fa-fw fa-tags"></i>
+                Categories
+              </h3>
+              <hr class="bg-light" />
+              <div class="d-flex flex-wrap gap-2">
+  
+  <a
+    href="/category/bootstrap/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    bootstrap (8)
+  </a>
+  
+  <a
+    href="/category/codepen/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    codepen (2)
+  </a>
+  
+  <a
+    href="/category/css/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    css (15)
+  </a>
+  
+  <a
+    href="/category/css-component/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    css-component (4)
+  </a>
+  
+  <a
+    href="/category/css-template/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    css-template (4)
+  </a>
+  
+  <a
+    href="/category/github/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    github (1)
+  </a>
+  
+  <a
+    href="/category/glynn-admin/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    glynn-admin (1)
+  </a>
+  
+  <a
+    href="/category/javascript/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    javascript (5)
+  </a>
+  
+  <a
+    href="/category/medium/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    medium (17)
+  </a>
+  
+  <a
+    href="/category/php/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    php (3)
+  </a>
+  
+  <a
+    href="/category/symfony/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    symfony (6)
+  </a>
+  
+  <a
+    href="/category/vue-plugin/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    vue-plugin (4)
+  </a>
+  
+  <a
+    href="/category/vue-template/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    vue-template (1)
+  </a>
+  
+  <a
+    href="/category/vuejs/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    vuejs (9)
+  </a>
+  
+  <a
+    href="/category/webpack/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    webpack (1)
+  </a>
+  
+  <a
+    href="/category/wordpress/"
+    class="btn btn-sm btn-outline-primary lh-sm"
+  >
+    wordpress (1)
+  </a>
+  
+</div>
+
+            </div>
+            <div class="bg-dark py-3 px-3 my-3">
+              <h3>
+                <i class="fa fa-fw fa-cubes"></i>
+                Projects
+              </h3>
+              <hr class="bg-light" />
+              
+              <a class="d-block py-2" href="/projects/glynn-admin/">
+                Glynn admin
+              </a>
+              
+              <a class="d-block py-2" href="/projects/ryoko-headers/">
+                Ryoko headers
+              </a>
+              
+              <a class="d-block py-2" href="/projects/vue-minesweeper/">
+                Vue minesweeper
+              </a>
+              
+              <a class="d-block py-2" href="/projects/10k-2016/">
+                10k 2016
+              </a>
+              
+              <a class="d-block py-2" href="/projects/bootstrap-tricks/">
+                Bootstrap tricks
+              </a>
+              
+              <a class="d-block py-2" href="/projects/dimme-jour/">
+                Dimme jour
+              </a>
+              
+              <a class="d-block py-2" href="/projects/fluent-bootstrap/">
+                Fluent bootstrap
+              </a>
+              
+              <a class="d-block py-2" href="/projects/glynn-admin-symfony/">
+                Glynn admin symfony4 edition
+              </a>
+              
+              <a class="d-block py-2" href="/projects/hella-hero/">
+                Hella hero
+              </a>
+              
+              <a class="d-block py-2" href="/projects/lyara-menu/">
+                Lyara menu
+              </a>
+              
+              <a class="d-block py-2" href="/projects/refero-list/">
+                Refero list
+              </a>
+              
+              <a class="d-block py-2" href="/projects/vue-route-timeline/">
+                Vue route timeline
+              </a>
+              
+              <a class="d-block py-2" href="/projects/vuetify-sidebar-template/">
+                Vuetify sidebar template
+              </a>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer role="contentinfo" class="border-top border-5 border-dark py-3">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <p class="text-right">
+          <a
+            href="#"
+            class="js-share"
+            data-title=""
+            data-text=""
+            aria-label="Share this page"
+          >
+            <i class="fa fa-share-alt"></i>
+            Share
+          </a>
+          | subscribe
+          <a href="/feed.xml">
+            <i class="fa fa-rss"></i>
+            via RSS
+          </a>
+          | connect
+          <a href="https://github.com/disjfa/disjfa.github.io">
+            <i class="fab fa-github"></i>
+            on gitbub
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>
